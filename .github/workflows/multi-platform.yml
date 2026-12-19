@@ -45,6 +45,11 @@ jobs:
           target: ${{ matrix.config.target }}
           build-config: ${{ matrix.config.name == 'Windows' && 'RelWithDebInfo' || 'Release' }}
 
+      - name: List argon files
+        if: always()
+        run: find build/geode-deps -type f | head -100
+        shell: bash
+
   package:
     name: Package builds
     runs-on: ubuntu-latest
