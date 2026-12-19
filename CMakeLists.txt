@@ -19,11 +19,7 @@ else()
     message(STATUS "Found Geode: $ENV{GEODE_SDK}")
 endif()
 
-add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
-
-# add argon 
-CPMAddPackage("gh:GlobedGD/argon@2.0.0-beta.1")
-target_link_libraries(${PROJECT_NAME} argon)
+add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/
 
 # read version from mod.json and set as define
 file(READ "${CMAKE_CURRENT_SOURCE_DIR}/mod.json" MOD_JSON_CONTENTS)
