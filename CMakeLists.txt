@@ -26,3 +26,7 @@ string(JSON MOD_VERSION GET "${MOD_JSON_CONTENTS}" version)
 target_compile_definitions(${PROJECT_NAME} PRIVATE MOD_VERSION="${MOD_VERSION}")
 
 setup_geode_mod(${PROJECT_NAME} EXTERNALS geode.node-ids:1.7.1)
+
+target_include_directories(${PROJECT_NAME} PRIVATE
+    ${CMAKE_CURRENT_BINARY_DIR}/geode-deps/dankmeme.argon/include
+)
